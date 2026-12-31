@@ -21,13 +21,25 @@ return {
 			"bash",
 			"vim",
 			"vimdoc",
+			"typescript",
+			"tsx", -- needed by nvim-ts-autotag in .tsx/.jsx files
 		})
 
 		-- Highlighting is built into Neovim, but only lua/markdown/help/query ship a
 		-- runtime ftplugin that calls vim.treesitter.start(), so start it ourselves
 		vim.api.nvim_create_autocmd("FileType", {
 			group = vim.api.nvim_create_augroup("user_ts_highlight", { clear = true }),
-			pattern = { "python", "javascript", "html", "css", "sh", "bash" },
+			pattern = {
+				"python",
+				"javascript",
+				"javascriptreact",
+				"typescript",
+				"typescriptreact",
+				"html",
+				"css",
+				"sh",
+				"bash",
+			},
 			callback = function()
 				pcall(vim.treesitter.start)
 			end,

@@ -8,6 +8,7 @@ return {
 		"hrsh7th/cmp-buffer", -- Buffer source for nvim-cmp
 		"hrsh7th/cmp-path", -- Path source for nvim-cmp
 		"L3MON4D3/LuaSnip", -- Snippet engine
+		"rafamadriz/friendly-snippets", -- VSCode snippet collection (see lazy_load() below)
 		"saadparwaiz1/cmp_luasnip", -- Snippet source for nvim-cmp
 		"windwp/nvim-autopairs", -- Auto-close parens and integrate with cmp
 	},
