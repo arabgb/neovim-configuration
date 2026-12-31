@@ -79,13 +79,16 @@ return {
         })
 
         -- Python Configuration (Ruff for high-priority diagnostics and sorting)
+        -- the ruff server reads its settings from init_options.settings
         vim.lsp.config("ruff", {
             capabilities = capabilities,
-            settings = {
-                lint = {
-                    -- Limit warnings strictly to logic errors, vital PEP8, and basic anomalies
-                    select = { "E", "F", "W" },
-                    ignore = { "E501", "E741" }, -- Ignore long line boundaries and single-character names
+            init_options = {
+                settings = {
+                    lint = {
+                        -- Limit warnings strictly to logic errors, vital PEP8, and basic anomalies
+                        select = { "E", "F", "W" },
+                        ignore = { "E501", "E741" }, -- Ignore long line boundaries and single-character names
+                    },
                 },
             },
         })

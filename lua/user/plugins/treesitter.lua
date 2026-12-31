@@ -1,38 +1,36 @@
 return {
 	"nvim-treesitter/nvim-treesitter",
+	-- The installed `main` branch is a rewrite: it cannot be lazy-loaded and the
+	-- old `require("nvim-treesitter.configs")` API does not exist anymore.
+	lazy = false,
 	build = ":TSUpdate",
-	event = { "BufReadPost", "BufNewFile" },
 	config = function()
-		-- We'll use pcall (protected call) to avoid the 'module not found' error
-		local status_ok, configs = pcall(require, "nvim-treesitter.configs")
-		if not status_ok then
-			return
-		end
+		-- Parsers and queries are installed into this directory
+		require("nvim-treesitter").setup({
+			install_dir = vim.fn.stdpath("data") .. "/site",
+		})
 
-		configs.setup({
-			-- Install these languages automatically
-			ensure_installed = {
-				"lua",
-				"python",
-				"javascript",
-				"html",
-				"css",
-				"markdown",
-				"bash",
-				"vim",
-				"vimdoc",
-			},
-			-- List of parsers to ignore installing
-			ignore_install = {},
-			-- Install parsers synchronously (only applied to `ensure_installed`)
-			sync_install = false,
-			-- Automatically install missing parsers when entering buffer
-			auto_install = true,
-			highlight = {
-				enable = true, -- Enable syntax highlighting
-				additional_vim_regex_highlighting = false,
-			},
-			indent = { enable = true },
+		-- Install these languages automatically
+		require("nvim-treesitter").install({
+			"lua",
+			"python",
+			"javascript",
+			"html",
+			"css",
+			"markdown",
+			"bash",
+			"vim",
+			"vimdoc",
+		})
+
+		-- Highlighting is built into Neovim, but only lua/markdown/help/query ship a
+		-- runtime ftplugin that calls vim.treesitter.start(), so start it ourselves
+		vim.api.nvim_create_autocmd("FileType", {
+			group = vim.api.nvim_create_augroup("user_ts_highlight", { clear = true }),
+			pattern = { "python", "javascript", "html", "css", "sh", "bash" },
+			callback = function()
+				pcall(vim.treesitter.start)
+			end,
 		})
 	end,
 }
